@@ -28,7 +28,9 @@ def setup_logging() -> None:
     ]
 
     if settings.app_env == "production":
-        renderer: structlog.types.Processor = structlog.processors.JSONRenderer()
+        renderer: structlog.types.Processor = (
+            structlog.processors.JSONRenderer()
+        )
     else:
         renderer = structlog.dev.ConsoleRenderer(colors=True)
 

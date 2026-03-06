@@ -22,7 +22,6 @@ from app.models.schemas import (
     HealthResponse,
     IngestRequest,
     IngestResponse,
-    StreamChunk,
 )
 from app.rag.vector_store import vector_store
 from app.utils.logger import get_logger
@@ -57,7 +56,11 @@ async def health_check() -> HealthResponse:
 @router.post("/chat")
 async def chat(request: ChatRequest):
     """Handle a chat query — returns SSE stream or JSON."""
-    logger.info("chat.request", query=request.query[:80], stream=request.stream)
+    logger.info(
+        "chat.request",
+        query=request.query[:80],
+        stream=request.stream,
+    )
 
     if request.stream:
         return StreamingResponse(
@@ -96,7 +99,11 @@ async def _stream_response(request: ChatRequest):
 @router.post("/ingest", response_model=IngestResponse)
 async def ingest_document(request: IngestRequest) -> IngestResponse:
     """Ingest a document into the vector store."""
-    logger.info("ingest.start", source=request.source, text_len=len(request.text))
+    logger.info(
+        "ingest.start",
+        source=request.source,
+        text_len=len(request.text),
+    )
 
     try:
         # Simple chunking — split by paragraphs for now.
@@ -140,7 +147,9 @@ async def list_sources():
 # ── Helpers ────────────────────────────────────────────────
 
 
-def _chunk_text(text: str, max_chunk: int = 800, overlap: int = 100) -> list[str]:
+def _chunk_text(
+    text: str, max_chunk: int = 800, overlap: int = 100
+) -> list[str]:
     """Split text into overlapping chunks by character count."""
     paragraphs = text.split("\n\n")
     chunks: list[str] = []

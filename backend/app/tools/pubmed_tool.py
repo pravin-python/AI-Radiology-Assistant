@@ -6,8 +6,6 @@ Uses the NCBI E-Utilities API (no key required for ≤3 req/s).
 
 from __future__ import annotations
 
-from typing import Any
-
 import httpx
 from langchain_core.tools import BaseTool
 

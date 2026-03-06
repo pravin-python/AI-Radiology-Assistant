@@ -43,7 +43,10 @@ class QdrantVectorStore:
                     distance=models.Distance.COSINE,
                 ),
             )
-            logger.info("qdrant.collection_created", collection=self.collection)
+            logger.info(
+                "qdrant.collection_created",
+                collection=self.collection,
+            )
         else:
             logger.info("qdrant.collection_exists", collection=self.collection)
 

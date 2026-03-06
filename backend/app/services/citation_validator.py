@@ -28,7 +28,9 @@ _S2_BASE = "https://api.semanticscholar.org/graph/v1"
 _DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\]\"'>]+")
 _PMID_RE = re.compile(r"PMID[:\s]*(\d{6,9})", re.IGNORECASE)
 _REF_RE = re.compile(
-    r"\[(\d+)\]\s*(.+?)(?:\.\s*(?:DOI|doi)[:\s]*(10\.\S+))?(?:\s*PMID[:\s]*(\d+))?$",
+    r"\[(\d+)\]\s*(.+?)"
+    r"(?:\.\s*(?:DOI|doi)[:\s]*(10\.\S+))?"
+    r"(?:\s*PMID[:\s]*(\d+))?$",
     re.MULTILINE,
 )
 
@@ -118,12 +120,18 @@ class CitationValidator:
         return citation  # Return unverified
 
     async def _verify_pubmed(
-        self, client: httpx.AsyncClient, citation: Citation
+        self,
+        client: httpx.AsyncClient,
+        citation: Citation,
     ) -> Citation | None:
         try:
             resp = await client.get(
                 f"{_PUBMED_BASE}/esummary.fcgi",
-                params={"db": "pubmed", "id": citation.pmid, "retmode": "json"},
+                params={
+                    "db": "pubmed",
+                    "id": citation.pmid,
+                    "retmode": "json",
+                },
             )
             resp.raise_for_status()
             result = resp.json().get("result", {})
@@ -151,12 +159,19 @@ class CitationValidator:
             return None
 
     async def _verify_s2_doi(
-        self, client: httpx.AsyncClient, citation: Citation
+        self,
+        client: httpx.AsyncClient,
+        citation: Citation,
     ) -> Citation | None:
         try:
             resp = await client.get(
                 f"{_S2_BASE}/paper/DOI:{citation.doi}",
-                params={"fields": "title,authors,year,journal,externalIds,url"},
+                params={
+                    "fields": (
+                        "title,authors,year,"
+                        "journal,externalIds,url"
+                    ),
+                },
             )
             if resp.status_code != 200:
                 return None

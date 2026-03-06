@@ -16,7 +16,6 @@ from app.config.settings import settings
 from app.models.schemas import (
     ChatRequest,
     ChatResponse,
-    Citation,
     Source,
     SourceType,
     StreamChunk,

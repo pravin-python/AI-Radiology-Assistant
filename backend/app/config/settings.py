@@ -14,7 +14,8 @@ from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-# Resolve the .env file relative to the project root (two levels up from this file).
+# Resolve the .env file relative to the project root
+# (two levels up from this file).
 _ENV_FILE = Path(__file__).resolve().parents[3] / ".env"
 
 
